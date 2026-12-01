@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GrievanceIQ turns complaints into root-cause insights and preventive action.">
+  <title>GrievanceIQ — Prevent the next complaint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+<body>
+  <section id="authGate" class="auth-gate">
+    <div class="auth-brand"><span class="brand-mark">G<span>Q</span></span><div><b>GrievanceIQ</b><small>INTELLIGENCE PLATFORM</small></div></div>
+    <div class="auth-card">
+      <div class="eyebrow">GRIEVANCE INTELLIGENCE PLATFORM</div>
+      <h1 id="authTitle">Welcome back</h1>
+      <p class="auth-subtitle" id="authSubtitle">Sign in to manage complaints and prevent recurring issues.</p>
+      <form id="authForm">
+        <label id="nameField" class="auth-field hidden">Full name<input id="authName" type="text" autocomplete="name" placeholder="Your name"></label>
+        <label class="auth-field">Email address<input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label class="auth-field">Password<input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters"></label>
+        <button class="primary-btn auth-submit" id="authSubmit" type="submit">Sign in →</button>
+      </form>
+      <p class="auth-switch"><span id="authSwitchText">New to GrievanceIQ?</span> <button type="button" id="authSwitch">Create an account</button></p>
+      <p class="auth-note">Demo application · Use your own Firebase project. Do not enter real sensitive personal information in a demo.</p>
+    </div>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="GrievanceIQ home">
+        <span class="brand-mark">G<span>Q</span></span>
+        <span><b>GrievanceIQ</b><small>INTELLIGENCE PLATFORM</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-link" data-view="complaints"><span>▤</span> Complaints <i id="navComplaintCount">0</i></button>
+        <button class="nav-link" data-view="intelligence"><span>✳</span> AI Intelligence <em>NEW</em></button>
+        <button class="nav-link" data-view="rootcauses"><span>⌘</span> Root causes</button>
+        <button class="nav-link" data-view="prevention"><span>↗</span> Prevention plans</button>
+        <button class="nav-link" data-view="departments"><span>▦</span> Departments</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><b>Turn insight into action</b><p>Explore patterns and stop repeat issues before they grow.</p><button data-view="intelligence">Explore intelligence ↗</button></div>
+        <button class="profile"><span class="avatar">AP</span><span><b>Admin Portal</b><small>System administrator</small></span><span class="dots">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b><span class="role-chip" id="roleChip">Citizen</span></div>
+        <div class="top-actions"><span class="live"><i></i> System operational</span><button class="icon-btn" aria-label="Notifications">♧<b></b></button><span class="top-avatar" id="userAvatar">U</span><button class="signout-btn" id="signOutBtn" type="button">Sign out</button></div>
+      </header>
+
+      <section class="page active-page" id="overview">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span id="todayLabel">LIVE OVERVIEW</span> <span class="dot-sep">•</span> LIVE DATA</div><h1>Welcome to GrievanceIQ <span>✦</span></h1><p class="subhead" id="welcomeSubhead">Here’s what’s happening across your grievance ecosystem.</p></div>
+          <button class="primary-btn" id="newComplaintBtn">＋ New complaint</button>
+        </div>
+        <div class="insight-banner">
+          <div class="spark">✳</div><div><strong id="spotlightTitle">Intelligence spotlight</strong><p id="spotlightText">As complaints arrive, GrievanceIQ groups similar unresolved reports and highlights patterns for human review.</p></div><button data-view="intelligence">View patterns <span>→</span></button>
+        </div>
+        <div class="section-head"><div><h2>Platform performance</h2><p>Key indicators across all departments</p></div><select aria-label="Time period" id="period"><option>Last 30 days</option><option>Last 7 days</option><option>Last 90 days</option></select></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total complaints</span><span class="stat-icon blue">▤</span></div><strong id="totalStat">0</strong><small class="positive">Visible complaint records</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Resolved</span><span class="stat-icon green">✓</span></div><strong id="resolvedStat">0</strong><small class="positive">Resolution rate</small><div class="progress"><i id="resolvedProgress" style="width:0%"></i></div><small class="muted" id="resolvedRate">0% of visible complaints</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending review</span><span class="stat-icon amber">◷</span></div><strong id="pendingStat">0</strong><small class="negative">Needs attention</small><div class="progress amber-progress"><i id="pendingProgress" style="width:0%"></i></div><small class="muted" id="pendingRate">0% awaiting action</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Repeat complaints</span><span class="stat-icon violet">↻</span></div><strong id="repeatStat">0</strong><small class="positive">In detected repeat groups</small><div class="progress violet-progress"><i id="repeatProgress" style="width:0%"></i></div><small class="muted" id="repeatRate">Based on visible unresolved reports</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel trend-panel"><div class="panel-head"><div><h3>Complaint activity</h3><p>Actual reports received in the last 7 days</p></div><span class="legend">Live Firestore data</span></div><div class="chart-wrap" id="trendChart"><p class="muted">Activity chart will appear when dated complaints are available.</p></div></article>
+          <article class="panel category-panel"><div class="panel-head"><div><h3>Top complaint categories</h3><p>By volume this month</p></div><button class="more-btn" aria-label="More options">•••</button></div><div class="donut-area"><div class="donut"><div><strong id="categoryTotal">0</strong><small>Visible</small></div></div><div class="category-legend" id="categoryLegend"><p class="muted">Live category breakdown appears here.</p></div></div></article>
+        </div>
+        <div class="content-grid lower-grid">
+          <article class="panel table-panel"><div class="panel-head"><div><h3>Recent complaints</h3><p>Latest activity from your community</p></div><button class="text-btn" data-view="complaints">View all →</button></div><div class="table-scroll"><table><thead><tr><th>COMPLAINT</th><th>CATEGORY</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="recentRows"></tbody></table></div></article>
+          <article class="panel action-panel"><div class="panel-head"><div><h3>Action required</h3><p>Patterns and plans needing attention</p></div><span class="count-pill" id="attentionCount">0</span></div><div id="attentionList"><p class="muted">No pending items yet.</p></div><button class="outline-btn" data-view="prevention">Review action queue</button></article>
+        </div>
+      </section>
+
+      <section class="page" id="complaints">
+        <div class="page-heading"><div><div class="eyebrow">CASE MANAGEMENT</div><h1>Complaints</h1><p class="subhead">Track, prioritize and resolve incoming grievances.</p></div><button class="primary-btn" id="newComplaintBtn2">＋ New complaint</button></div>
+        <div class="toolbar"><input id="searchInput" type="search" placeholder="⌕  Search by ID, title or department..." aria-label="Search complaints"><select id="statusFilter"><option value="All">All statuses</option><option>Open</option><option>In review</option><option>Resolved</option></select><select id="priorityFilter"><option value="All">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+        <article class="panel table-panel"><div class="panel-head"><div><h3>All complaints <span class="subtle-count" id="complaintCount"></span></h3><p>Live complaints available to your account</p></div><span class="muted" id="complaintUpdated">Listening for updates</span></div><div class="table-scroll"><table><thead><tr><th>COMPLAINT</th><th>CATEGORY</th><th>DEPARTMENT</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="allRows"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="intelligence">
+        <div class="page-heading"><div><div class="eyebrow">PATTERN DETECTION ENGINE</div><h1>AI Intelligence</h1><p class="subhead">Turn individual complaints into connected, actionable insights.</p></div><span class="demo-label">EXPLAINABLE BASELINE</span></div>
+        <div class="insight-banner large-banner"><div class="spark">✳</div><div><strong id="intelligenceSummary">Waiting for complaint data</strong><p id="intelligenceDescription">Similar unresolved descriptions are grouped into investigation candidates. Scores are heuristic signals, not probabilities or proof of cause.</p></div><span class="confidence">Human review</span></div>
+        <div class="intelligence-grid"><article class="panel"><div class="panel-head"><div><h3>Detected complaint clusters</h3><p>Grouped by similar unresolved descriptions</p></div><span class="live-tag">● LIVE DATA</span></div><div id="clusterList"><p class="muted">No repeat clusters detected yet.</p></div></article><article class="panel explain-panel"><div class="panel-head"><div><h3>How to interpret signals</h3><p>Evidence shown for human investigation</p></div></div><div id="signalExplanation"><p class="muted">Select a detected cluster to review its evidence.</p></div><p class="disclaimer">Similarity is a text-overlap heuristic. It is not a trained semantic model, causal confidence, or proof. Validate all hypotheses against operational evidence.</p></article></div>
+
+      </section>
+
+      <section class="page" id="rootcauses">
+        <div class="page-heading"><div><div class="eyebrow">CAUSE & EFFECT</div><h1>Root causes</h1><p class="subhead">Prioritize systemic issues instead of treating every complaint in isolation.</p></div></div>
+        <div class="root-list" id="rootList"><p class="muted">Root-cause investigation candidates will appear when repeat patterns are detected.</p></div>
+      </section>
+
+      <section class="page" id="prevention">
+        <div class="page-heading"><div><div class="eyebrow">CLOSE THE LOOP</div><h1>Prevention plans</h1><p class="subhead">Track corrective actions and verify that the same issue does not return.</p></div><button class="primary-btn" id="addPlanBtn">＋ Create action plan</button></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><span>Active plans</span><strong id="activePlansStat">0</strong><small class="muted">Planned or in progress</small></article><article class="stat-card"><span>Completed plans</span><strong id="completedPlansStat">0</strong><small class="muted">Marked completed</small></article><article class="stat-card"><span>Effectiveness verified</span><strong id="verifiedPlansStat">0%</strong><small class="muted">Recurrence reduced after action</small></article><article class="stat-card"><span>Overdue plans</span><strong id="overduePlansStat">0</strong><small class="negative">Past due date</small></article></div><article class="panel table-panel"><div class="panel-head"><div><h3>Corrective & preventive action tracker</h3><p>Persistent plans stored in Cloud Firestore</p></div></div><div class="plan-list" id="planList"><p class="muted">No action plans created yet.</p></div></article>
+      </section>
+
+      <section class="page" id="departments">
+        <div class="page-heading"><div><div class="eyebrow">OPERATIONS</div><h1>Departments</h1><p class="subhead">Monitor ownership, workload and resolution performance.</p></div></div>
+        <div class="department-grid" id="departmentGrid"><p class="muted">Department workload will be calculated from visible complaints.</p></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 GrievanceIQ</span><span>Built to resolve the cause, not just the case. <b>✦</b></span><span>Live Firebase data · Role-scoped access</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="complaintModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="complaintForm"><div class="modal-head"><div><div class="eyebrow">COMMUNITY VOICE</div><h2 id="modalTitle">Submit a complaint</h2><p>Capture the issue so it can be tracked and connected to similar reports.</p></div><button type="button" class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <label>Complaint title<input name="title" required maxlength="90" placeholder="e.g. Wi-Fi keeps disconnecting"></label>
+      <div class="form-row"><label>Category<select name="category" required><option value="">Select category</option><option>Infrastructure</option><option>Academic</option><option>Facilities</option><option>Administration</option><option>Other</option></select></label><label>Priority<select name="priority"><option>Medium</option><option>High</option><option>Low</option></select></label></div>
+      <div class="form-row"><label>Department<input name="department" required placeholder="e.g. IT Infrastructure"></label><label>Location<input name="location" placeholder="e.g. Library Block"></label></div>
+      <label>Describe the issue<textarea name="description" required rows="4" placeholder="What happened, when does it happen, and who is affected?"></textarea></label>
+      <div class="modal-actions"><button type="button" class="outline-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn">Submit complaint →</button></div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="planModal" role="dialog" aria-modal="true" aria-labelledby="planModalTitle">
+    <form class="modal" id="planForm"><div class="modal-head"><div><div class="eyebrow">PREVENT RECURRENCE</div><h2 id="planModalTitle">Create preventive action plan</h2><p>Record an owner, evidence check and baseline recurrence count.</p></div><button type="button" class="close-btn" id="closePlanModal" aria-label="Close">×</button></div>
+      <label>Action plan title<input name="title" required maxlength="140" placeholder="e.g. Audit network access points"></label>
+      <div class="form-row"><label>Department<input name="department" id="planDepartment" required placeholder="e.g. IT Infrastructure"></label><label>Action owner<input name="owner" required placeholder="Responsible person/team"></label></div>
+      <div class="form-row"><label>Target date<input name="dueDate" type="date" required></label><label>Repeat complaints before action<input name="recurrenceBefore" type="number" min="0" value="0" required></label></div>
+      <label>Root-cause hypothesis<textarea name="hypothesis" required rows="2" placeholder="What shared process or asset may be involved?"></textarea></label>
+      <label>Evidence / validation checklist<textarea name="evidenceToCheck" required rows="3" placeholder="Logs, maintenance records, timestamps, location checks..."></textarea></label>
+      <div class="modal-actions"><button type="button" class="outline-btn" id="cancelPlanModal">Cancel</button><button type="submit" class="primary-btn">Save action plan →</button></div>
+    </form>
+  </div>
+  <div class="modal-backdrop" id="verifyModal" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle">
+    <form class="modal" id="verifyForm"><div class="modal-head"><div><div class="eyebrow">MEASURE THE OUTCOME</div><h2 id="verifyModalTitle">Verify recurrence after action</h2><p>Compare the recurrence count with the baseline recorded when the plan was created.</p></div><button type="button" class="close-btn" id="closeVerifyModal" aria-label="Close">×</button></div>
+      <input type="hidden" name="planId"><label>Repeat complaints observed after action<input name="recurrenceAfter" type="number" min="0" required></label><label>Verification note<textarea name="verificationNote" rows="3" required placeholder="Mention the observation period and evidence checked."></textarea></label><div class="modal-actions"><button type="button" class="outline-btn" id="cancelVerifyModal">Cancel</button><button type="submit" class="primary-btn">Save verification →</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

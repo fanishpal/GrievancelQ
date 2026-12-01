@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function userExists() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function activeUser() { return userExists() && userDoc().active == true; }
+    function isAdmin() { return activeUser() && userDoc().role == 'admin'; }
+    function isOfficer() { return activeUser() && userDoc().role == 'officer'; }
+    function sameDepartment(department) { return isOfficer() && userDoc().department == department; }
+
+    match /users/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'citizen'
+        && request.resource.data.active == true
+        && request.resource.data.keys().hasOnly(['displayName','email','role','department','createdAt','active']);
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow update: if isAdmin() && request.auth.uid != uid
+        && request.resource.data.keys().hasOnly(['displayName','email','role','department','createdAt','active']);
+      allow delete: if isAdmin() && request.auth.uid != uid;
+    }
+
+    match /complaints/{complaintId} {
+      allow create: if activeUser()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'Open'
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 10
+        && request.resource.data.description.size() <= 4000
+        && request.resource.data.category in ['Infrastructure','Academic','Facilities','Administration','Other']
+        && request.resource.data.priority in ['Low','Medium','High']
+        && request.resource.data.department is string
+        && request.resource.data.department.size() > 1
+        && request.resource.data.keys().hasOnly(['title','description','category','priority','department','location','status','createdBy','createdByEmail','assignedTo','rootCauseStatus','createdAt','updatedAt','resolutionNote','recurrenceClusterId']);
+      allow read: if isAdmin() || sameDepartment(resource.data.department) || (activeUser() && resource.data.createdBy == request.auth.uid);
+      allow update: if isAdmin() || (sameDepartment(resource.data.department)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','resolutionNote','updatedAt'])
+        && request.resource.data.status in ['Open','In review','Resolved']);
+      allow delete: if isAdmin();
+    }
+
+    match /actionPlans/{planId} {
+      allow read: if isAdmin() || sameDepartment(resource.data.department);
+      allow create: if (isAdmin() || sameDepartment(request.resource.data.department))
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 140
+        && request.resource.data.owner is string
+        && request.resource.data.department is string
+        && request.resource.data.progress == 0
+        && request.resource.data.status == 'Planned'
+        && request.resource.data.recurrenceBefore is number
+        && request.resource.data.keys().hasOnly(['title','department','owner','dueDate','status','progress','clusterId','clusterKeywords','linkedComplaintIds','hypothesis','evidenceToCheck','recurrenceBefore','recurrenceAfter','effectivenessVerified','verificationNote','createdBy','createdAt','updatedAt']);
+      allow update: if isAdmin() || (sameDepartment(resource.data.department)
+        && request.resource.data.department == resource.data.department
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','progress','recurrenceBefore','recurrenceAfter','effectivenessVerified','verificationNote','updatedAt'])
+        && request.resource.data.status in ['Planned','In progress','In review','Completed']);
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}
