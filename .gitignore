@@ -1,5 +1,1 @@
-firebase-config.js
-.firebase/
-.firebaserc
-.DS_Store
-Thumbs.db
+node_modules
